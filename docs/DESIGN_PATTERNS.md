@@ -192,6 +192,9 @@ export class CropRepository extends BaseRepository {
 }
 ```
 
+### 2.5 Rejected Alternative
+- **Direct Inline SQL in Express Controllers / Fat Active-Record Models (Rejected):** Placing `pool.execute(...)` SQL statements directly inside Express route controllers or coupling schema behavior into monolithic Active-Record model classes was rejected because it scatters `BEGIN`/`COMMIT`/`ROLLBACK` and `SELECT ... FOR UPDATE` locking logic across HTTP handlers and forces unit tests to require a live MySQL server instead of cleanly mocking `pool`.
+
 ---
 
 ## 3. Pattern 2: Observer / Pub-Sub Pattern (Real-Time Socket.io Chat & Bazaar Price Alerts)
@@ -295,6 +298,9 @@ export class SocketBroadcastObserver {
   }
 }
 ```
+
+### 3.4 Rejected Alternative
+- **Direct Socket.io Emissions Inside HTTP Controllers + Polling (Rejected):** Calling `io.to(...).emit(...)` directly inside `bazaarPriceController` or `orderController`—or relying on short-interval HTTP polling from the React frontend—was rejected because it tightly couples Express controllers to WebSocket transport objects (`io`), breaks clean unit testing of controllers without a Socket server, and cannot easily fan out one event to independent subscribers such as `CropBenchmarkObserver` and `SocketBroadcastObserver`.
 
 ---
 
@@ -488,6 +494,9 @@ export class PricingStrategyContext {
   }
 }
 ```
+
+### 4.4 Rejected Alternative
+- **Monolithic `if / else if` Pricing Function in Order Checkout (Rejected):** Keeping a single hard-coded conditional chain inside `orderController.js` for `BUYER`, bulk volume thresholds, and `INSTITUTION` tax/contract discounts was rejected because adding any new seasonal cooperative discount or export tier would require modifying core checkout controller code (violating the Open/Closed Principle) and mixing Bazaar corridor validation with discount arithmetic.
 
 ---
 
@@ -683,6 +692,9 @@ export class DashboardFactory {
   }
 }
 ```
+
+### 5.5 Rejected Alternative
+- **Client-Side Conditional Formatting / Duplicated Role Templates (Rejected):** Constructing receipt fields inline inside React components (`ReceiptView.tsx`) or branching every dashboard widget directly inside `App.tsx` was rejected because legal invoice metadata (`gatePassCode`, `procurementVoucherId`, `vatRatePct`, `bazaarCorridorSnapshot`) must remain authoritative on the backend and decoupled from presentation markup.
 
 ---
 
