@@ -2,7 +2,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
+import swaggerUi from 'swagger-ui-express';
 import { checkDbHealth } from './config/db.js';
+import { openapiSpec } from './docs/openapi.js';
 import authRoutes from './routes/authRoutes.js';
 import bazaarPriceRoutes from './routes/bazaarPriceRoutes.js';
 import cropRoutes from './routes/cropRoutes.js';
@@ -52,6 +54,13 @@ export function createApp() {
   app.use('/api/negotiations', negotiationRoutes);
   app.use('/api/orders', orderRoutes);
   app.use('/api/users', userRoutes);
+
+  app.get('/api/docs.json', (_req, res) => res.json(openapiSpec));
+  app.use(
+    '/api/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(openapiSpec, { customSiteTitle: 'Khamari Agro API Docs' })
+  );
 
   app.use(notFoundHandler);
   app.use(errorHandler);

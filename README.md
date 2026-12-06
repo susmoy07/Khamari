@@ -118,3 +118,12 @@ Khamari follows a **Test-Driven Development (TDD)** unit testing suite with isol
 - **Run unit tests + code coverage report**: `npm --prefix server run test:coverage`
 - **Run live API integration check**: `npm --prefix server run test:verify`
 - **Run Selenium browser E2E suite**: `npm --prefix server run test:selenium`
+
+---
+
+## API Documentation (Swagger / OpenAPI 3.0)
+
+Interactive REST API documentation is built using **Swagger UI (`swagger-ui-express`)** and OpenAPI 3.0.3 (`server/src/docs/openapi.js`):
+
+- **Interactive Swagger UI**: `/api/docs` (Live: `https://khamari-server-production.up.railway.app/api/docs`)
+- **Raw OpenAPI 3.0.3 JSON Spec**: `/api/docs.json`
