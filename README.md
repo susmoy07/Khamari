@@ -107,3 +107,12 @@ Khamari/
 2. **MySQL Server**: `v8.0+` running locally (default port `3306`)
 3. **Database Initialization**:
    Execute the SQL schema defined in [`docs/DATABASE_DESIGN.md`](./docs/DATABASE_DESIGN.md#6-complete-mysql-ddl-schema-schemasql) to create `khamari_db` and its 6 normalized tables (`Users`, `BazaarPrices`, `Crops`, `Negotiations`, `Messages`, `Orders`).
+
+---
+
+## API Documentation (Swagger / OpenAPI 3.0)
+
+Interactive REST API documentation is built using **Swagger UI (`swagger-ui-express`)** and OpenAPI 3.0.3 (`server/src/docs/openapi.js`):
+
+- **Interactive Swagger UI**: `/api/docs` (Live: `https://khamari-server-production.up.railway.app/api/docs`)
+- **Raw OpenAPI 3.0.3 JSON Spec**: `/api/docs.json`
