@@ -1,0 +1,85 @@
+name: Khamari CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  server-unit-tests:
+    name: Backend Unit Tests & Coverage (TDD + Mocks)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install server dependencies
+        run: npm ci
+
+      - name: Run TDD unit tests with coverage report
+        run: npm run test:coverage
+
+  client-build:
+    name: Frontend TypeScript & Vite Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install client dependencies
+        run: npm ci
+
+      - name: Type-check and build Vite PWA bundle
+        env:
+          VITE_API_URL: https://khamari-server-production.up.railway.app
+        run: npm run build
+
+  selenium-e2e:
+    name: Selenium Headless Chrome E2E Verification
+    needs: [server-unit-tests, client-build]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install server dependencies
+        run: npm ci
+
+      - name: Install Chrome for Selenium
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Selenium E2E browser suite against live Netlify + Railway
+        env:
+          E2E_BASE_URL: https://khamari-agro-terminal.netlify.app
+        run: npm run test:selenium
