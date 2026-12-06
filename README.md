@@ -1,5 +1,8 @@
 # Khamari (খামারি) — Direct-to-Buyer Agricultural Marketplace
 
+[![Khamari CI Pipeline](https://github.com/susmoy07/Khamari/actions/workflows/ci.yml/badge.svg)](https://github.com/susmoy07/Khamari/actions/workflows/ci.yml)
+**Live App (Netlify):** https://khamari-agro-terminal.netlify.app | **Swagger API Docs:** https://khamari-server-production.up.railway.app/api/docs
+
 **Khamari** is a cross-platform (PC & Mobile responsive) agricultural marketplace that connects **local farmers** directly with **wholesale buyers**, **institutional kitchens**, and **Local Bazaar Committees** (authoritative daily price verifiers). By eliminating exploitative multi-layer middlemen (*syndicates/farias*) and anchoring every listing and negotiation to verified regional wholesale price corridors, Khamari ensures fair farm-gate earnings and transparent bulk procurement.
 
 ---
