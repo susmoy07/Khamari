@@ -9,6 +9,9 @@
     "dev": "node --watch src/server.js",
     "db:init": "node src/db/init.js",
     "seed": "node src/db/seed.js",
+    "test": "node --test src/tests/unit/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage src/tests/unit/*.test.js",
+    "test:selenium": "node src/tests/e2e/selenium.test.mjs",
     "test:verify": "node src/tests/verifyApi.js"
   },
   "dependencies": {
